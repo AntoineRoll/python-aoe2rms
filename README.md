@@ -58,6 +58,34 @@ with ObjectsGeneration(map=my_map):
 my_map.save_to_file("my_map.rms")
 ```
 
+## Command line
+
+`save_to_file` is the right thing to call from inside a map module. When
+something outside Python drives the build - an editor, a Makefile, a CI job -
+there is no Map object to call it on, so the package also installs a command:
+
+```bash
+aoe2rms build my_map.py -o my_map.rms
+```
+
+It runs the module, takes the `Map` it defines and writes the compiled script.
+Without `-o` the script goes to stdout, so it pipes:
+
+```bash
+aoe2rms build my_map.py | head -20
+```
+
+The module needs no changes; the `my_map = Map(...)` from the quick start
+above is what the command looks for. If a module defines more than one map,
+name the variable to compile:
+
+```bash
+aoe2rms build my_map.py --map summer_version -o summer.rms
+```
+
+`python -m aoe2rms build ...` works too, for an environment where the
+installed script is not on PATH.
+
 ## Sections
 
 The RMS structure in `aoe2rms` follows the official RMS sections:
